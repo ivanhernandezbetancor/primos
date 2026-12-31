@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulsa aquí</title>
+<meta name="claude:search" content="Broma para enviar a los primos. Se mantiene pulsado un botón, salen frases graciosas y aparece un pollo bailarín. Luego hay que darle doce uvas y al final felicita el año con fuegos artificiales.">
+<style>
+  :root { color-scheme: dark; }
+  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(120deg,#3b0764,#db2777,#3b0764,#db2777); background-size:300% 300%; animation:fondo 6s ease infinite; background-color:#1b1b3a; overflow-x:hidden; color:#fff; font-family:Arial,sans-serif; text-align:center; padding:20px; box-sizing:border-box; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  h1 { font-size:1.6rem; }
+  #btn { font-size:1.3rem; padding:22px 30px; border:none; border-radius:50px; background:#ffcc00; color:#222; font-weight:bold; touch-action:none; }
+  #btn:active { transform:scale(0.95); }
+  .barra { width:80%; max-width:340px; height:22px; background:#ffffff33; border-radius:20px; margin:25px 0 15px; overflow:hidden; }
+  #relleno { height:100%; width:0; background:#4ade80; }
+  #frase { font-size:1.2rem; min-height:60px; }
+  #final { font-size:1.5rem; font-weight:bold; color:#ffcc00; }
+  .baila { transform-origin:100px 190px; animation:baila .6s ease-in-out infinite alternate; }
+  @keyframes baila { from { transform:rotate(-12deg); } to { transform:rotate(12deg); } }
+  .ala { animation:aleteo .3s ease-in-out infinite alternate; }
+  .izq { transform-origin:52px 110px; }
+  .der { transform-origin:148px 110px; }
+  @keyframes aleteo { from { transform:rotate(-15deg); } to { transform:rotate(20deg); } }
+  #uva { font-size:1.3rem; padding:16px 26px; border:none; border-radius:50px; background:#a855f7; color:#fff; font-weight:bold; touch-action:manipulation; }
+  #feliz { font-size:2.4rem; color:#ffcc00; }
+  @keyframes fondo { 0%,100% { background-position:0 50%; } 50% { background-position:100% 50%; } }
+  h1 { animation:late 1s ease-in-out infinite alternate; }
+  @keyframes late { to { transform:scale(1.1) rotate(2deg); } }
+  .vuela { position:fixed; bottom:-50px; font-size:30px; pointer-events:none; animation:sube 4s linear forwards; }
+  @keyframes sube { to { transform:translateY(-115vh) rotate(720deg); } }
+  .tiembla { animation:tiembla .15s linear infinite; }
+  @keyframes tiembla { 25% { margin-left:-6px; } 75% { margin-left:6px; } }
+  #btn { position:relative; overflow:hidden; width:min(90vw,360px); height:74px; flex:none; padding:0; margin:20px 0; border:3px solid #fff; background:#ffffff22; color:#fff; touch-action:none; }
+  #relleno { position:absolute; left:0; top:0; bottom:0; width:100%; transform-origin:left; transform:scaleX(0); background:linear-gradient(90deg,#ffcc00,#ff6b00,#a855f7,#ffcc00); background-size:200% 100%; animation:liquido 1.2s linear infinite; }
+  @keyframes liquido { to { background-position:-200% 0; } }
+  #rotulo { position:relative; text-shadow:0 2px 4px #000; }
+  #sonido { padding:10px 18px; border:1px solid #fff; border-radius:30px; background:transparent; color:#fff; }
+  #entrar { position:fixed; inset:0; z-index:20; border:none; background:#3b0764; color:#fff; font-size:1.8rem; font-weight:bold; }
+  #eq { display:flex; gap:5px; align-items:flex-end; height:60px; }
+  #eq i { width:14px; height:100%; border-radius:6px; background:#ffcc00; transform-origin:bottom; transform:scaleY(.15); }
+  .ritmo #eq i { animation:salta .316s ease-in-out infinite alternate; }
+  .ritmo #eq i:nth-child(2n) { animation-delay:-.2s; background:#4ade80; }
+  .ritmo #eq i:nth-child(3n) { animation-delay:-.45s; background:#f472b6; }
+  @keyframes salta { from { transform:scaleY(.15); } to { transform:scaleY(1); } }
+  .ritmo h1 { animation-duration:.316s; }
+  .conf { position:fixed; top:-30px; font-size:28px; pointer-events:none; animation:cae 3s linear forwards; }
+  @keyframes cae { to { transform:translateY(110vh) rotate(360deg); } }
+</style>
+<button id="entrar">🔊 Toca para empezar</button>
+<h1>🤫 Tienes un mensaje</h1>
+<div id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="btn"><span id="relleno"></span><span id="rotulo">MANTÉN PULSADO 👇</span></button>
+<div id="frase">Quita el silencio y sube el volumen 🔊</div>
+<div id="final" hidden>
+<svg viewBox="0 0 200 210" width="230" height="240" role="img" aria-label="Pollo bailando">
+  <g class="baila">
+    <path d="M80 170v28h-14M120 170v28h14" stroke="#ff8c1a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path class="ala izq" d="M48 100Q0 90 14 135Q35 140 55 128Z" fill="#f5b800"/>
+    <path class="ala der" d="M152 100Q200 90 186 135Q165 140 145 128Z" fill="#f5b800"/>
+    <ellipse cx="100" cy="110" rx="60" ry="68" fill="#ffd60a"/>
+    <path d="M90 45Q85 18 100 30Q105 8 112 32Q128 22 112 46Z" fill="#ffd60a"/>
+    <circle cx="78" cy="88" r="17" fill="#fff"/><circle cx="122" cy="88" r="17" fill="#fff"/>
+    <circle cx="83" cy="90" r="7" fill="#111"/><circle cx="117" cy="90" r="7" fill="#111"/>
+    <path d="M82 112L100 105L118 112L100 120Z" fill="#ff8c1a"/>
+    <path d="M86 118Q100 142 114 118L100 122Z" fill="#c2410c"/>
+  </g>
+</svg>
+<p id="pide">¡Pollo liberado! Tiene hambre: dale las 12 uvas 🍇</p>
+<button id="uva">🍇 Dar uva (<span id="n">0</span>/12)</button>
+<h2 id="feliz" hidden>¡FELIZ AÑO 2027,<br>PRIMOS! 🥂</h2>
+</div>
+<p><button id="sonido">🔊 ¿No suena? Toca aquí</button></p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+  var frases = [
+    "🎵 ¡Dale, primo, no sueltes el botón!",
+    "🎵 Que la abuela ya está en el reguetón",
+    "🎵 El tío perreando con el turrón",
+    "🎵 La tía grabando desde el sillón",
+    "🎵 ¡Sube, sube, que sube la presión!",
+    "🎵 ¡Y el pollo ya sale del cajón!"
+  ];
+  var btn = document.getElementById("btn");
+  var relleno = document.getElementById("relleno");
+  var rotulo = document.getElementById("rotulo");
+  var frase = document.getElementById("frase");
+  var fin = document.getElementById("final");
+  var progreso = 0, timer = null, antes = 0, terminado = false;
+
+  var audio = null;
+  function pio(nota) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+      o.type = "square";
+      o.frequency.setValueAtTime(nota, t);
+      o.frequency.exponentialRampToValueAtTime(nota / 2, t + 0.15);
+      g.gain.setValueAtTime(0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); o.stop(t + 0.16);
+    } catch (err) {}
+  }
+
+  var notas = [];
+  // Reggaeton original generado aqui mismo, sin archivos de audio
+  function crearBase() {
+    var R = audio.sampleRate, paso = 60 / 95 / 4;
+    var buf = audio.createBuffer(1, Math.floor(R * paso * 64), R), d = buf.getChannelData(0);
+    function son(tipo, f, t, dura, vol) {
+      var ini = Math.floor(t * R), fase = 0;
+      for (var k = 0; k < dura * R && ini + k < d.length; k++) {
+        var x = k / R;
+        fase += (tipo === "bombo" ? f * Math.pow(40 / f, x / dura) : f) / R;
+        var c = fase % 1;
+        var v = tipo === "bombo" ? Math.sin(2 * Math.PI * fase) : tipo === "ruido" ? Math.random() * 2 - 1 : tipo === "cuad" ? (c < 0.5 ? 1 : -1) : 4 * Math.abs(c - 0.5) - 1;
+        d[ini + k] += v * vol * Math.exp(-4 * x / dura);
+      }
+    }
+    var bajo = [220,220,176,196], mel = [440,0,523,0,659,587,0,523,440,0,392,0,440,0,0,0];
+    for (var i = 0; i < 64; i++) {
+      var t = i * paso, q = i % 16;
+      if (q % 4 === 0) son("bombo", 160, t, 0.25, 0.6);
+      if (q % 8 === 3 || q % 8 === 6) { son("ruido", 1, t, 0.12, 0.3); son("cuad", 190, t, 0.09, 0.12); }
+      if (q % 2 === 0) son("ruido", 1, t, 0.03, 0.08);
+      if (q % 8 === 0 || q % 8 === 3 || q % 8 === 6) son("tri", bajo[Math.floor(i / 16) % 4], t, 0.3, 0.3);
+      if (mel[q]) son("cuad", mel[q], t, 0.18, 0.12);
+    }
+    return buf;
+  }
+  var fuente = null;
+  var musica = {
+    play: function () {
+      try {
+        if (navigator.audioSession) navigator.audioSession.type = "playback";
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        audio.resume();
+        if (!fuente) {
+          fuente = audio.createBufferSource();
+          fuente.buffer = crearBase();
+          fuente.loop = true;
+          fuente.connect(audio.destination);
+          fuente.start();
+        }
+      } catch (err) {
+        frase.textContent = "Sin sonido: " + err.message;
+      }
+    },
+    ritmo: function (v) { if (fuente) fuente.playbackRate.value = v; }
+  };
+  function fanfarria() {
+    musica.play();
+    musica.ritmo(1.08);
+  }
+
+  setInterval(function () {
+    var v = document.createElement("div");
+    v.className = "vuela";
+    v.textContent = ["🔥","🐔","🍇","🎵","💃","😂"][Math.floor(Math.random() * 6)];
+    v.style.left = Math.random() * 90 + "vw";
+    document.body.appendChild(v);
+    setTimeout(function () { v.remove(); }, 4000);
+  }, 500);
+
+  function pintar(ahora) {
+    if (antes) progreso = Math.min(100, progreso + (ahora - antes) / 60);
+    antes = ahora;
+    relleno.style.transform = "scaleX(" + progreso / 100 + ")";
+    rotulo.textContent = "NO SUELTES · " + Math.floor(progreso) + "%";
+    var i = Math.min(Math.floor(progreso / 17), frases.length - 1);
+    if (frase.textContent !== frases[i]) { frase.textContent = frases[i]; pio(300 + i * 100); }
+    if (progreso >= 100) { acabar(); return; }
+    timer = requestAnimationFrame(pintar);
+  }
+  function empezar(e) {
+    e.preventDefault();
+    if (terminado || antes) return;
+    fanfarria();
+    antes = 0;
+    btn.classList.add("tiembla");
+    timer = requestAnimationFrame(pintar);
+  }
+  function soltar() {
+    if (terminado || !antes) return;
+    cancelAnimationFrame(timer);
+    musica.ritmo(1);
+    antes = 0;
+    progreso = 0;
+    btn.classList.remove("tiembla");
+    relleno.style.transform = "scaleX(0)";
+    rotulo.textContent = "MANTÉN PULSADO 👇";
+    frase.textContent = "¡Lo soltaste! Qué poco aguante, primo. Empieza otra vez 😂";
+  }
+  function acabar() {
+    cancelAnimationFrame(timer);
+    terminado = true;
+    btn.hidden = true;
+    fin.hidden = false;
+    frase.textContent = "";
+    if (window.gsap) gsap.from("#final svg", { y: -500, rotation: 720, duration: 1.4, ease: "bounce.out" });
+    fiesta(80);
+  }
+
+  function fiesta(n, x) {
+    if (window.confetti) confetti({ particleCount: n, spread: 90, startVelocity: 40, origin: { x: x || 0.5, y: 0.6 } });
+  }
+
+  var uvas = 0;
+  document.getElementById("uva").addEventListener("click", function () {
+    if (uvas >= 12) return;
+    uvas++;
+    pio(500 + uvas * 60);
+    fiesta(12);
+    if (navigator.vibrate) navigator.vibrate(60);
+    document.getElementById("n").textContent = uvas;
+    var pide = document.getElementById("pide");
+    var caras = ["¡Ñam!", "Más, primo", "Se le hinchan los mofletes...", "¡Que no le da tiempo!", "Casi se atraganta 😳"];
+    pide.textContent = "🔔 Campanada " + uvas + ": " + caras[uvas % caras.length];
+    if (window.gsap) gsap.fromTo("#final svg", { scale: 1 + (uvas - 1) * 0.02 }, { scale: 1 + uvas * 0.02, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+    if (uvas === 12) {
+      this.hidden = true;
+      frase.hidden = true;
+      pide.textContent = "El pollo ha cumplido. ¡Ahora sí!";
+      document.getElementById("feliz").hidden = false;
+      if (window.gsap) gsap.from("#feliz", { scale: 0, rotation: -360, duration: 1.2, ease: "back.out(2)" });
+      var veces = 0;
+      var cohetes = setInterval(function () {
+        fiesta(70, 0.1 + Math.random() * 0.8);
+        if (++veces === 10) clearInterval(cohetes);
+      }, 400);
+    }
+  });
+
+  document.getElementById("entrar").addEventListener("click", function () {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      pio(600);
+      musica.play();
+      document.body.classList.add("ritmo");
+    } catch (err) {}
+    this.hidden = true;
+  });
+  document.getElementById("sonido").addEventListener("click", function () {
+    musica.play();
+  });
+  btn.addEventListener("touchstart", empezar, { passive: false });
+  btn.addEventListener("touchend", soltar);
+  btn.addEventListener("touchcancel", soltar);
+  btn.addEventListener("mousedown", empezar);
+  btn.addEventListener("mouseup", soltar);
+  btn.addEventListener("mouseleave", soltar);
+  btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+</script>
