@@ -3,54 +3,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulsa aquí</title>
-<meta name="claude:search" content="Broma para enviar a los primos. Se mantiene pulsado un botón, salen frases graciosas y aparece un pollo bailarín. Luego hay que darle doce uvas y al final felicita el año con fuegos artificiales.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: dark; }
-  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(120deg,#3b0764,#db2777,#3b0764,#db2777); background-size:300% 300%; animation:fondo 6s ease infinite; background-color:#1b1b3a; overflow-x:hidden; color:#fff; font-family:Arial,sans-serif; text-align:center; padding:20px; box-sizing:border-box; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
-  h1 { font-size:1.6rem; }
-  #btn { font-size:1.3rem; padding:22px 30px; border:none; border-radius:50px; background:#ffcc00; color:#222; font-weight:bold; touch-action:none; }
-  #btn:active { transform:scale(0.95); }
-  .barra { width:80%; max-width:340px; height:22px; background:#ffffff33; border-radius:20px; margin:25px 0 15px; overflow:hidden; }
-  #relleno { height:100%; width:0; background:#4ade80; }
-  #frase { font-size:1.2rem; min-height:60px; }
-  #final { font-size:1.5rem; font-weight:bold; color:#ffcc00; }
-  .baila { transform-origin:100px 190px; animation:baila .6s ease-in-out infinite alternate; }
-  @keyframes baila { from { transform:rotate(-12deg); } to { transform:rotate(12deg); } }
-  .ala { animation:aleteo .3s ease-in-out infinite alternate; }
+  :root { color-scheme:dark; --noche:#0e1420; --papel:#f2ede3; --suave:#98a1b3; --oro:#d6ad60; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 24px; overflow-x:hidden; background:var(--noche); color:var(--papel); font:500 16px/1.5 Manrope,system-ui,sans-serif; text-align:center; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  [hidden] { display:none !important; }
+  h1, h2 { font-family:Fraunces,Georgia,serif; font-weight:600; letter-spacing:-.01em; margin:0; }
+  h1 { font-size:2.2rem; line-height:1.15; }
+  .ojo { color:var(--oro); font-size:.75rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; margin:0 0 12px; }
+  button { font:700 1rem Manrope,system-ui,sans-serif; cursor:pointer; }
+  #btn { position:relative; overflow:hidden; width:min(100%,340px); height:64px; margin:36px 0 18px; border:1px solid var(--oro); border-radius:14px; background:transparent; color:var(--papel); letter-spacing:.08em; touch-action:none; }
+  #relleno { position:absolute; inset:0; transform-origin:left; transform:scaleX(0); background:var(--oro); }
+  #rotulo { position:relative; mix-blend-mode:difference; }
+  #frase { min-height:48px; margin:0; color:var(--suave); font-family:Fraunces,Georgia,serif; font-style:italic; font-size:1.1rem; }
+  #eq { display:flex; gap:4px; align-items:flex-end; height:24px; margin-top:28px; }
+  #eq i { width:3px; height:100%; background:var(--oro); transform-origin:bottom; transform:scaleY(.15); }
+  .ritmo #eq i { animation:salta .63s ease-in-out infinite alternate; }
+  .ritmo #eq i:nth-child(2n) { animation-delay:-.4s; }
+  .ritmo #eq i:nth-child(3n) { animation-delay:-.2s; }
+  @keyframes salta { to { transform:scaleY(1); } }
+  #final { display:flex; flex-direction:column; align-items:center; }
+  .baila { transform-origin:100px 190px; animation:baila .63s ease-in-out infinite alternate; }
+  @keyframes baila { from { transform:rotate(-7deg); } to { transform:rotate(7deg); } }
+  .ala { animation:aleteo .32s ease-in-out infinite alternate; }
   .izq { transform-origin:52px 110px; }
   .der { transform-origin:148px 110px; }
-  @keyframes aleteo { from { transform:rotate(-15deg); } to { transform:rotate(20deg); } }
-  #uva { font-size:1.3rem; padding:16px 26px; border:none; border-radius:50px; background:#a855f7; color:#fff; font-weight:bold; touch-action:manipulation; }
-  #feliz { font-size:2.4rem; color:#ffcc00; }
-  @keyframes fondo { 0%,100% { background-position:0 50%; } 50% { background-position:100% 50%; } }
-  h1 { animation:late 1s ease-in-out infinite alternate; }
-  @keyframes late { to { transform:scale(1.1) rotate(2deg); } }
-  .vuela { position:fixed; bottom:-50px; font-size:30px; pointer-events:none; animation:sube 4s linear forwards; }
-  @keyframes sube { to { transform:translateY(-115vh) rotate(720deg); } }
-  .tiembla { animation:tiembla .15s linear infinite; }
-  @keyframes tiembla { 25% { margin-left:-6px; } 75% { margin-left:6px; } }
-  #btn { position:relative; overflow:hidden; width:min(90vw,360px); height:74px; flex:none; padding:0; margin:20px 0; border:3px solid #fff; background:#ffffff22; color:#fff; touch-action:none; }
-  #relleno { position:absolute; left:0; top:0; bottom:0; width:100%; transform-origin:left; transform:scaleX(0); background:linear-gradient(90deg,#ffcc00,#ff6b00,#a855f7,#ffcc00); background-size:200% 100%; animation:liquido 1.2s linear infinite; }
-  @keyframes liquido { to { background-position:-200% 0; } }
-  #rotulo { position:relative; text-shadow:0 2px 4px #000; }
-  #sonido { padding:10px 18px; border:1px solid #fff; border-radius:30px; background:transparent; color:#fff; }
-  #entrar { position:fixed; inset:0; z-index:20; border:none; background:#3b0764; color:#fff; font-size:1.8rem; font-weight:bold; }
-  #eq { display:flex; gap:5px; align-items:flex-end; height:60px; }
-  #eq i { width:14px; height:100%; border-radius:6px; background:#ffcc00; transform-origin:bottom; transform:scaleY(.15); }
-  .ritmo #eq i { animation:salta .316s ease-in-out infinite alternate; }
-  .ritmo #eq i:nth-child(2n) { animation-delay:-.2s; background:#4ade80; }
-  .ritmo #eq i:nth-child(3n) { animation-delay:-.45s; background:#f472b6; }
-  @keyframes salta { from { transform:scaleY(.15); } to { transform:scaleY(1); } }
-  .ritmo h1 { animation-duration:.316s; }
-  .conf { position:fixed; top:-30px; font-size:28px; pointer-events:none; animation:cae 3s linear forwards; }
-  @keyframes cae { to { transform:translateY(110vh) rotate(360deg); } }
+  @keyframes aleteo { from { transform:rotate(-10deg); } to { transform:rotate(14deg); } }
+  #uvas { display:grid; grid-template-columns:repeat(12,14px); gap:7px; margin:8px 0 24px; }
+  #uvas i { width:14px; height:14px; border-radius:50%; border:1px solid var(--oro); transition:background .3s; }
+  #uvas i.on { background:var(--oro); }
+  #uva { padding:18px 40px; border:0; border-radius:14px; background:var(--oro); color:var(--noche); touch-action:manipulation; }
+  #feliz { font-size:3rem; line-height:1.1; color:var(--oro); margin-top:8px; }
+  #sonido { margin-top:28px; border:0; background:none; color:var(--suave); font-weight:500; font-size:.85rem; text-decoration:underline; }
+  #entrar { position:fixed; inset:0; z-index:20; border:0; background:var(--noche); color:var(--papel); font:600 1.8rem Fraunces,Georgia,serif; }
+  #entrar small { display:block; margin-top:14px; color:var(--oro); font:700 .75rem Manrope,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+  #dice { margin:8px 0; min-height:28px; color:var(--oro); font:italic 1.1rem Fraunces,Georgia,serif; }
+  #pista { cursor:pointer; touch-action:manipulation; }
+  #gafas { transform:translateY(-140px); opacity:0; transition:all .5s; }
+  .gafas #gafas { transform:none; opacity:1; }
+  .salto { animation:salto .5s ease-in-out 4; }
+  @keyframes salto { 40% { transform:translateY(-55px) scale(.95,1.08); } 75% { transform:translateY(0) scale(1.15,.82); } }
+  .giro { animation:giro .7s linear 3; }
+  @keyframes giro { to { transform:rotateY(360deg); } }
+  .voltereta { animation:voltereta 1.2s ease-in-out 2; }
+  @keyframes voltereta { 50% { transform:translateY(-60px) rotate(180deg); } 100% { transform:rotate(360deg); } }
+  .moonwalk { animation:moonwalk 2.6s ease-in-out; }
+  @keyframes moonwalk { 25% { transform:translateX(-90px) skewX(10deg); } 75% { transform:translateX(90px) skewX(-10deg); } }
+  .perreo { animation:perreo .32s ease-in-out 8; transform-origin:bottom; }
+  @keyframes perreo { 50% { transform:scale(1.2,.7) rotate(5deg); } }
+  .dab { animation:dab 2s ease; }
+  @keyframes dab { 20%,80% { transform:rotate(-32deg) translateX(-20px); } }
+  #cielo { position:fixed; inset:0; width:100%; height:100%; z-index:10; pointer-events:none; }
+  #gran { position:fixed; inset:0; z-index:11; display:flex; align-items:center; justify-content:center; pointer-events:none; font:600 3.4rem/1.15 Fraunces,Georgia,serif; color:var(--oro); text-shadow:0 0 18px #000,0 0 8px #000; animation:aparece .8s ease-out; }
+  @keyframes aparece { from { transform:scale(.2); opacity:0; } }
 </style>
-<button id="entrar">🔊 Toca para empezar</button>
-<h1>🤫 Tienes un mensaje</h1>
-<div id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<button id="btn"><span id="relleno"></span><span id="rotulo">MANTÉN PULSADO 👇</span></button>
-<div id="frase">Quita el silencio y sube el volumen 🔊</div>
+<button id="entrar">Tienes un mensaje<small>Toca para abrirlo</small></button>
+<p class="ojo">Nochevieja 2026</p>
+<h1>Para los primos</h1>
+<button id="btn"><span id="relleno"></span><span id="rotulo">MANTÉN PULSADO</span></button>
+<p id="frase">Quita el silencio y sube el volumen.</p>
+<canvas id="cielo" hidden></canvas>
+<div id="gran" hidden>Feliz año<br>2027</div>
 <div id="final" hidden>
+<p id="dice">Toca al pollo</p>
+<div id="pista">
 <svg viewBox="0 0 200 210" width="230" height="240" role="img" aria-label="Pollo bailando">
   <g class="baila">
     <path d="M80 170v28h-14M120 170v28h14" stroke="#ff8c1a" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -62,23 +79,27 @@
     <circle cx="83" cy="90" r="7" fill="#111"/><circle cx="117" cy="90" r="7" fill="#111"/>
     <path d="M82 112L100 105L118 112L100 120Z" fill="#ff8c1a"/>
     <path d="M86 118Q100 142 114 118L100 122Z" fill="#c2410c"/>
+    <g id="gafas"><path d="M56 78h90v8h-6q-2 20-19 20t-19-18h-4q-2 18-19 18t-19-20h-4Z" fill="#111" stroke="#d6ad60" stroke-width="2"/></g>
   </g>
 </svg>
-<p id="pide">¡Pollo liberado! Tiene hambre: dale las 12 uvas 🍇</p>
-<button id="uva">🍇 Dar uva (<span id="n">0</span>/12)</button>
-<h2 id="feliz" hidden>¡FELIZ AÑO 2027,<br>PRIMOS! 🥂</h2>
 </div>
-<p><button id="sonido">🔊 ¿No suena? Toca aquí</button></p>
+<p id="pide">El pollo tiene hambre. Dale las doce uvas.</p>
+<div id="uvas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="uva">Dar una uva</button>
+<h2 id="feliz" hidden>Feliz año 2027,<br>primos</h2>
+</div>
+<div id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="sonido">¿No suena? Toca aquí</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
   var frases = [
-    "🎵 ¡Dale, primo, no sueltes el botón!",
-    "🎵 Que la abuela ya está en el reguetón",
-    "🎵 El tío perreando con el turrón",
-    "🎵 La tía grabando desde el sillón",
-    "🎵 ¡Sube, sube, que sube la presión!",
-    "🎵 ¡Y el pollo ya sale del cajón!"
+    "¡Dale, primo, no sueltes el botón!",
+    "Que la abuela ya está en el reguetón",
+    "El tío perreando con el turrón",
+    "La tía grabando desde el sillón",
+    "¡Sube, sube, que sube la presión!",
+    "¡Y el pollo ya sale del cajón!"
   ];
   var btn = document.getElementById("btn");
   var relleno = document.getElementById("relleno");
@@ -153,15 +174,6 @@
     musica.ritmo(1.08);
   }
 
-  setInterval(function () {
-    var v = document.createElement("div");
-    v.className = "vuela";
-    v.textContent = ["🔥","🐔","🍇","🎵","💃","😂"][Math.floor(Math.random() * 6)];
-    v.style.left = Math.random() * 90 + "vw";
-    document.body.appendChild(v);
-    setTimeout(function () { v.remove(); }, 4000);
-  }, 500);
-
   function pintar(ahora) {
     if (antes) progreso = Math.min(100, progreso + (ahora - antes) / 60);
     antes = ahora;
@@ -177,7 +189,6 @@
     if (terminado || antes) return;
     fanfarria();
     antes = 0;
-    btn.classList.add("tiembla");
     timer = requestAnimationFrame(pintar);
   }
   function soltar() {
@@ -186,10 +197,9 @@
     musica.ritmo(1);
     antes = 0;
     progreso = 0;
-    btn.classList.remove("tiembla");
     relleno.style.transform = "scaleX(0)";
-    rotulo.textContent = "MANTÉN PULSADO 👇";
-    frase.textContent = "¡Lo soltaste! Qué poco aguante, primo. Empieza otra vez 😂";
+    rotulo.textContent = "MANTÉN PULSADO";
+    frase.textContent = "¡Lo soltaste! Qué poco aguante, primo. Empieza otra vez";
   }
   function acabar() {
     cancelAnimationFrame(timer);
@@ -197,13 +207,40 @@
     btn.hidden = true;
     fin.hidden = false;
     frase.textContent = "";
-    if (window.gsap) gsap.from("#final svg", { y: -500, rotation: 720, duration: 1.4, ease: "bounce.out" });
+    if (window.gsap) gsap.from("#final svg", { y: 40, opacity: 0, duration: 0.9, ease: "power3.out" });
     fiesta(80);
+    setTimeout(espectaculo, 1000);
   }
 
   function fiesta(n, x) {
-    if (window.confetti) confetti({ particleCount: n, spread: 90, startVelocity: 40, origin: { x: x || 0.5, y: 0.6 } });
+    if (window.confetti) confetti({ particleCount: n, spread: 80, startVelocity: 35, colors: ["#d6ad60", "#f2ede3", "#8c6d32"], origin: { x: x || 0.5, y: 0.6 } });
   }
+
+  var pasos = [
+    ["salto", "¡Salto de alegría!"],
+    ["moonwalk", "Moonwalk de corral"],
+    ["perreo", "Perreo hasta el suelo"],
+    ["giro", "Vuelta de bailaor"],
+    ["voltereta", "Voltereta sin seguro médico"],
+    ["dab", "Con estilo, primo"]
+  ];
+  var turno = 0, rutina = null;
+  var pista = document.getElementById("pista");
+  function bailar() {
+    var paso = pasos[turno % pasos.length];
+    pista.className = "";
+    void pista.offsetWidth;
+    pista.className = paso[0] + (turno % 2 ? " gafas" : "");
+    document.getElementById("dice").textContent = paso[1];
+    pio(400 + (turno % pasos.length) * 90);
+    turno++;
+  }
+  function espectaculo() {
+    clearInterval(rutina);
+    bailar();
+    rutina = setInterval(bailar, 3000);
+  }
+  pista.addEventListener("click", espectaculo);
 
   var uvas = 0;
   document.getElementById("uva").addEventListener("click", function () {
@@ -212,24 +249,96 @@
     pio(500 + uvas * 60);
     fiesta(12);
     if (navigator.vibrate) navigator.vibrate(60);
-    document.getElementById("n").textContent = uvas;
+    document.querySelectorAll("#uvas i")[uvas - 1].className = "on";
     var pide = document.getElementById("pide");
-    var caras = ["¡Ñam!", "Más, primo", "Se le hinchan los mofletes...", "¡Que no le da tiempo!", "Casi se atraganta 😳"];
-    pide.textContent = "🔔 Campanada " + uvas + ": " + caras[uvas % caras.length];
+    var caras = ["¡Ñam!", "Más, primo", "Se le hinchan los mofletes...", "¡Que no le da tiempo!", "Casi se atraganta"];
+    pide.textContent = "Campanada " + uvas + ": " + caras[uvas % caras.length];
     if (window.gsap) gsap.fromTo("#final svg", { scale: 1 + (uvas - 1) * 0.02 }, { scale: 1 + uvas * 0.02, duration: 0.5, ease: "elastic.out(1, 0.3)" });
     if (uvas === 12) {
       this.hidden = true;
       frase.hidden = true;
       pide.textContent = "El pollo ha cumplido. ¡Ahora sí!";
-      document.getElementById("feliz").hidden = false;
-      if (window.gsap) gsap.from("#feliz", { scale: 0, rotation: -360, duration: 1.2, ease: "back.out(2)" });
-      var veces = 0;
-      var cohetes = setInterval(function () {
-        fiesta(70, 0.1 + Math.random() * 0.8);
-        if (++veces === 10) clearInterval(cohetes);
-      }, 400);
+      setTimeout(fuegos, 800);
     }
   });
+
+  // Cohetes desde abajo, pausa, bengala gigante, espuma y felicitacion
+  function fuegos() {
+    var c = document.getElementById("cielo"), x = c.getContext("2d");
+    c.hidden = false;
+    var W = c.width = window.innerWidth, H = c.height = window.innerHeight;
+    var chispas = [], cohetes = [], espuma = [], inicio = null, ultimo = 0, reventado = false;
+    var colores = ["#ffd166", "#ef476f", "#06d6a0", "#4cc9f0", "#f2ede3"];
+    function azar(a, b) { return a + Math.random() * (b - a); }
+    function chispa(px, py, vx, vy, color, vida) { chispas.push({ x: px, y: py, vx: vx, vy: vy, color: color, vida: vida }); }
+    function lanzar() { cohetes.push({ x: azar(W * 0.15, W * 0.85), y: H, meta: azar(H * 0.12, H * 0.45) }); pio(900); }
+    function explotar(px, py) {
+      var color = colores[Math.floor(Math.random() * colores.length)];
+      for (var i = 0; i < 90; i++) {
+        var ang = azar(0, 6.283), v = azar(0.5, 5);
+        chispa(px, py, Math.cos(ang) * v, Math.sin(ang) * v, color, azar(40, 80));
+      }
+      pio(160);
+    }
+    var siguiente = 0;
+    function cuadro(ahora) {
+      if (inicio === null) inicio = ahora;
+      var t = (ahora - inicio) / 1000;
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = "rgba(5,8,16,.82)";
+      x.fillRect(0, 0, W, H);
+      var cohetesAhora = t < 3.2 || t > 9;
+      if (cohetesAhora && t > siguiente) { lanzar(); siguiente = t + (t > 9 ? 0.7 : 0.45); }
+      for (var i = cohetes.length - 1; i >= 0; i--) {
+        var k = cohetes[i];
+        k.y -= H / 55;
+        chispa(k.x, k.y, azar(-0.4, 0.4), azar(1, 3), "#ffd166", 18);
+        if (k.y <= k.meta) { explotar(k.x, k.y); cohetes.splice(i, 1); }
+      }
+      // bengala gigante (despues de la pausa)
+      if (t > 5 && t < 8) {
+        var punta = H - Math.min(1, (t - 5) / 1.2) * H * 0.55;
+        x.strokeStyle = "#8a8f99"; x.lineWidth = 7;
+        x.beginPath(); x.moveTo(W / 2, H); x.lineTo(W / 2, punta); x.stroke();
+        for (var j = 0; j < 22; j++) {
+          var a2 = azar(0, 6.283), v2 = azar(2, 9);
+          chispa(W / 2, punta, Math.cos(a2) * v2, Math.sin(a2) * v2, j % 3 ? "#ffd166" : "#ffffff", azar(15, 35));
+        }
+        if (t > ultimo + 0.12) { ultimo = t; pio(azar(1200, 2400)); }
+      }
+      // explosion de espuma
+      if (t >= 8 && !reventado) {
+        reventado = true;
+        for (var n = 0; n < 420; n++) {
+          var a3 = azar(0, 6.283), v3 = azar(1, 17);
+          espuma.push({ x: W / 2, y: H * 0.45, vx: Math.cos(a3) * v3, vy: Math.sin(a3) * v3, r: azar(5, 24) });
+        }
+        pio(110);
+        if (navigator.vibrate) navigator.vibrate(400);
+        document.getElementById("gran").hidden = false;
+      }
+      for (var m = chispas.length - 1; m >= 0; m--) {
+        var q = chispas[m];
+        q.x += q.vx; q.y += q.vy; q.vy += 0.06; q.vida--;
+        if (q.vida <= 0) { chispas.splice(m, 1); continue; }
+        x.strokeStyle = q.color; x.lineWidth = 2.5; x.globalAlpha = Math.min(1, q.vida / 30);
+        x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(q.x - q.vx * 2.5, q.y - q.vy * 2.5); x.stroke();
+      }
+      for (var e = espuma.length - 1; e >= 0; e--) {
+        var b = espuma[e];
+        b.x += b.vx; b.y += b.vy; b.vx *= 0.93; b.vy = b.vy * 0.93 + 0.25;
+        if (b.y > H + 30) { espuma.splice(e, 1); continue; }
+        x.globalAlpha = 0.85; x.fillStyle = "#ffffff";
+        x.beginPath(); x.arc(b.x, b.y, b.r, 0, 6.283); x.fill();
+      }
+      x.globalAlpha = 1;
+      if (t < 16) { requestAnimationFrame(cuadro); return; }
+      c.hidden = true;
+      document.getElementById("gran").hidden = true;
+      document.getElementById("feliz").hidden = false;
+    }
+    requestAnimationFrame(cuadro);
+  }
 
   document.getElementById("entrar").addEventListener("click", function () {
     try {
